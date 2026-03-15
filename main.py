@@ -1,4 +1,8 @@
+from tokenize import group
+
 import pygame
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
 from player import Player
@@ -10,8 +14,19 @@ def main():
     pygame.init()
     clock = pygame.time.Clock()
     dt = 0
+
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
+
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    asteroid_field = AsteroidField()
+
     while True:
         log_state()
 
@@ -21,7 +36,10 @@ def main():
 
         screen.fill("black")
 
-        player.draw(screen)
+        updatable.update(dt)
+
+        for drawThing in drawable:
+            drawThing.draw(screen)
 
         pygame.display.flip()
         dt = clock.tick(60) / 1000
