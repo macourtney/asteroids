@@ -12,3 +12,5 @@ wheels/
 # Game Data
 game_state.jsonl
 game_events.jsonl
+
+how_to_run.txt
